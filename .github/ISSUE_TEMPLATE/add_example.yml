@@ -41,8 +41,8 @@ body:
       description: Choose one or more SPARQL endpoints from the list, and/or use the custom field below.
       options:
         - label: "https://qlever.dev/api/wikidata"
-        - label: "https://query.wikidata.org/sparql"
-        - label: "https://query-scholarly.wikidata.org/sparql"
+        - label: "https://query-next.wikidata.org/sparql"
+        - label: "https://query-scholarly-next.wikidata.org/sparql"
 
   - type: textarea
     id: custom_sparql_endpoints

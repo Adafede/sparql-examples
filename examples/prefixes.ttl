@@ -63,21 +63,6 @@ _:prefix_prov
   sh:prefix "prov" ;
   sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI .
 
-_:sparql_examples_prefixes sh:declare _:prefix_bd .
-_:prefix_bd
-  sh:prefix "bd" ;
-  sh:namespace "http://www.bigdata.com/rdf#"^^xsd:anyURI .
-
-_:sparql_examples_prefixes sh:declare _:prefix_hint .
-_:prefix_hint
-  sh:prefix "hint" ;
-  sh:namespace "http://www.bigdata.com/queryHints#"^^xsd:anyURI .
-
-_:sparql_examples_prefixes sh:declare _:prefix_mwapi .
-_:prefix_mwapi
-  sh:prefix "mwapi" ;
-  sh:namespace "https://www.mediawiki.org/ontology#API/"^^xsd:anyURI .
-
 _:sparql_examples_prefixes sh:declare _:prefix_wikibase .
 _:prefix_wikibase
   sh:prefix "wikibase" ;

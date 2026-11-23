@@ -1,6 +1,6 @@
 # SPARQL examples
 
-A personal collection of SPARQL query examples curated by Adriano Rutz, primarily targeting [QLever Wikidata](https://qlever.dev/api/wikidata), [Wikidata Query Service](https://query.wikidata.org/sparql), and the [Wikidata Scholarly endpoint](https://query-scholarly.wikidata.org/sparql).
+A personal collection of SPARQL query examples curated by Adriano Rutz, primarily targeting [QLever Wikidata](https://qlever.dev/api/wikidata), [Wikidata Query Service](https://query-next.wikidata.org/sparql), and the [Wikidata Scholarly endpoint](https://query-scholarly-next.wikidata.org/sparql).
 
 Browse the rendered examples with client-side search, keyword filtering, and Mermaid query diagrams at **<https://adafede.github.io/sparql-examples/>**.
 
