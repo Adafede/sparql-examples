@@ -6,12 +6,12 @@
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 
 ex:wd_omics_search a sh:SPARQLExecutable , sh:SPARQLSelectExecutable ;
-    rdfs:comment "Which taxa have children (or themselves) with known chemicals, genes, and proteins? (by child taxon)"@en ;
+    rdfs:comment "Counts of known chemicals, genes, and proteins per child taxon."@en ;
     sh:prefixes _:sparql_examples_prefixes ;
     sh:select """
 PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
-#title: Which taxa have children (or themselves) with known chemicals, genes, and proteins? (by child taxon)
+#title: Counts of known chemicals, genes, and proteins per child taxon
 SELECT ?taxon ?child (COUNT(DISTINCT ?g) AS ?genome) (COUNT(DISTINCT ?m) AS ?metabolome) (COUNT(DISTINCT ?p) AS ?proteome) WHERE {
     VALUES ?taxon {
         wd:Q31856

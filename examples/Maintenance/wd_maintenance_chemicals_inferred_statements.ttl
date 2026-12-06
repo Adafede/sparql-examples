@@ -15,10 +15,7 @@ PREFIX wd: <http://www.wikidata.org/entity/>
 #title: Statements inferred more than once from the same chemical property
 SELECT ?item ?p ?statement (COUNT(?ref) AS ?count) WHERE {
     VALUES ?inferred {
-        # wd:Q123137214
-        wd:Q113993940
-        # wd:Q113907573
-        # wd:Q123282952
+        wd:Q113993940 # inferred from InChIKey
     }
     ?item ?p ?statement .
     ?statement prov:wasDerivedFrom ?ref .

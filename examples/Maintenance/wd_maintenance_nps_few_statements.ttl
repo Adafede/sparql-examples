@@ -13,11 +13,11 @@ PREFIX p: <http://www.wikidata.org/prop/>
 PREFIX wikibase: <http://wikiba.se/ontology#>
 #title: Natural products with very few statements
 SELECT DISTINCT ?structure ?count WHERE {
-    VALUES ?min_val { 20 }
+    VALUES ?max_statements { 20 }
     ?structure p:P703 [] ;
                p:P235 [] ;
                wikibase:statements ?count .
-    FILTER(?count < ?min_val)
+    FILTER(?count < ?max_statements)
 }
 ORDER BY ?count
 """ ;

@@ -18,11 +18,6 @@ _:prefix_rdfs
   sh:prefix "rdfs" ;
   sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI .
 
-_:sparql_examples_prefixes sh:declare _:prefix_skos .
-_:prefix_skos
-  sh:prefix "skos" ;
-  sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI .
-
 _:sparql_examples_prefixes sh:declare _:prefix_owl .
 _:prefix_owl
   sh:prefix "owl" ;
