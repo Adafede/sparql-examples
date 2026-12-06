@@ -3,39 +3,37 @@ on:
   issues:
     types: [opened]
 
-permissions:
-  issues: write
-  contents: write
-  pull-requests: write
-# NOTE: You will need to enable gh actions workflows to create PRs in your org and repo settings
-# At the bottom of the "Actions" tab check "Allow GitHub Actions to create and approve pull requests"
+permissions: {}
 
 jobs:
   add_example:
     runs-on: ubuntu-latest
     if: contains(github.event.issue.labels.*.name, 'add-example')
+    permissions:
+      issues: write
+      contents: write
+      pull-requests: write
 
     steps:
     - name: Check out repository
-      uses: actions/checkout@v6
+      uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      with:
+        persist-credentials: false
 
     - name: Set up Java
-      uses: actions/setup-java@v5
+      uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
       with:
         distribution: 'graalvm'
         java-version: '25'
 
-    - name: Set up Python
-      uses: actions/setup-python@v6
-      with:
-        python-version: '3.x'
-
     - name: Download sparql-examples-utils.jar
-      run: wget "https://github.com/sib-swiss/sparql-examples-utils/releases/download/v2.0.24/sparql-examples-utils-2.0.24-uber.jar" -O sparql-examples-utils.jar
+      run: |
+        wget -q "https://github.com/sib-swiss/sparql-examples-utils/releases/download/v2.0.24/sparql-examples-utils-2.0.24-uber.jar" -O sparql-examples-utils.jar
+        echo "3b3a28cff8f8af15dbf7cec35d2af98dc7627b6bc069a1e5af7d57de04c6529d  sparql-examples-utils.jar" | sha256sum -c -
 
     - name: Parse issue and create turtle file
       id: create_ttl
-      run: java -Xss8m -jar sparql-examples-utils.jar import-github-issue -i ./examples -t tmp 2> error.log >> $GITHUB_OUTPUT
+      run: java -Xss8m -jar sparql-examples-utils.jar import-github-issue -i ./examples -t tmp 2> error.log >> "$GITHUB_OUTPUT"
       env:
         GITHUB_ISSUE_BODY: ${{ github.event.issue.body }}
 
@@ -44,7 +42,7 @@ jobs:
       if: success()
       run: java -Xss8m -jar sparql-examples-utils.jar test -i ./examples -p tmp --also-run-slow-tests > error.log 2>&1
 
-    - name: Clean up temporary files
+    - name: Remove staging artifacts
       if: success()
       run: |
         rm -f error.log
@@ -52,7 +50,7 @@ jobs:
 
     - name: Create Pull Request with validated query
       if: success()
-      uses: peter-evans/create-pull-request@v7
+      uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7
       with:
         token: ${{ secrets.GITHUB_TOKEN }}
         commit-message: "Add SPARQL query example `${{ steps.create_ttl.outputs.output_file }}` (from issue #${{ github.event.issue.number }})"
@@ -75,17 +73,17 @@ jobs:
 
     - name: Comment successful validation in issue
       if: success()
-      uses: actions/github-script@v8
+      uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+      env:
+        TARGET_PATH: ${{ steps.create_ttl.outputs.output_file }}
       with:
         script: |
-          const targetPath = '${{ steps.create_ttl.outputs.output_file }}';
-          const comment = `## ✅ Query validation successful
+          const targetPath = process.env.TARGET_PATH || '';
+          const comment = `## Query validation successful
 
-          Your SPARQL query \`${targetPath}\` has been validated and a pull request has been created for review.
+          The SPARQL query \`${targetPath}\` has been validated and a pull request has been created for review.
 
-          The query will be added to the SPARQL examples collection once the pull request is reviewed and merged.
-
-          Thank you for your contribution!`;
+          The query will be added to the SPARQL examples collection once the pull request is reviewed and merged.`;
 
           await github.rest.issues.createComment({
             issue_number: context.issue.number,
@@ -96,7 +94,7 @@ jobs:
 
     - name: Comment on validation failure and close issue
       if: failure()
-      uses: actions/github-script@v8
+      uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
       with:
         script: |
           const fs = require('fs');
@@ -105,27 +103,21 @@ jobs:
             const log = fs.readFileSync('error.log', 'utf8').trim();
             if (log) errorMessage = log;
           } catch (e) {}
-          const comment = `## ❌ Query validation failed
+          const comment = `## Query validation failed
 
-          Your SPARQL query did not pass validation. Please check the following:
+          The SPARQL query did not pass validation. Please check the following:
 
-          1. **Syntax**: Ensure your SPARQL query syntax is correct
-          2. **Prefixes**: Make sure all prefixes used in the query are properly defined
-          3. **Endpoint compatibility**: Verify that your query is compatible with the selected endpoint
+          1. **Syntax**: Ensure the SPARQL query syntax is correct
+          2. **Prefixes**: Make sure all prefixes used in the query are declared
+          3. **Endpoint compatibility**: Verify that the query is compatible with the selected endpoint and returns results
 
-          **⚠️ Error details:**
+          **Error details:**
 
           \`\`\`
           ${errorMessage}
           \`\`\`
 
-          Please fix the query, and make sure of the following:
-
-          1. **Syntax**: Ensure your SPARQL query syntax is correct
-          2. **Prefixes**: Make sure all prefixes used in the query are properly defined
-          3. **Results**: Verify that your query returns results with the selected endpoint(s)
-
-          Then **create a new issue** with the corrected version. The validation will run again automatically.`;
+          Open a new issue with the corrected query to re-run validation.`;
 
           await github.rest.issues.createComment({
             issue_number: context.issue.number,

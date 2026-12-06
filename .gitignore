@@ -3,7 +3,11 @@
 /examples_*.ttl
 /examples/**/*.rq
 /examples/**/*.md
+/examples/algebra-statistics.html
 /_site/
+/.jekyll-cache/
+/.sass-cache/
+error.log
 
 .project
 .classpath
