@@ -11,9 +11,8 @@ Queries are stored one per Turtle (`.ttl`) file inside [`examples/`](./examples/
 * [`examples/Chemicals/`](./examples/Chemicals/) — chemical structures, classes, identifiers, SMILES, InChIKeys, physicochemical properties, stereoisomers, and isotopes
 * [`examples/Maintenance/`](./examples/Maintenance/) — data-quality, orphan-entity, and statement-completeness queries
 * [`examples/Omics/`](./examples/Omics/) — metabolomics and omics dataset queries
-* [`examples/Scholarly/`](./examples/Scholarly/) — scholarly literature (`Articles/`) and researcher (`Authors/`) queries
+* [`examples/Scholarly/`](./examples/Scholarly/) — scholarly literature and researcher queries
 * [`examples/Taxa/`](./examples/Taxa/) — biological taxonomy, name-to-QID lookup, and distribution maps
-* [`examples/Varia/`](./examples/Varia/) — miscellaneous Wikidata queries
 
 ## Example format
 
@@ -64,7 +63,7 @@ java -Xss8m -jar sparql-examples-utils.jar convert -i examples/ -p all -f ttl > 
 
 ```bash
 docker build -t sparql-examples .
-docker run --rm -v "$PWD":/srv/jekyll sparql-examples bundler exec jekyll build --watch &
+docker run --rm -v "$PWD":/srv/jekyll sparql-examples jekyll build --watch &
 python3 -m http.server 8792 --directory _site
 ```
 

@@ -13,10 +13,7 @@ This repository provides a collection of SPARQL query examples in Turtle/SHACL f
 * [Maintenance]({{ "/examples/Maintenance/" | relative_url }})
 * [Omics]({{ "/examples/Omics/" | relative_url }})
 * [Scholarly]({{ "/examples/Scholarly/" | relative_url }})
-  * [Articles]({{ "/examples/Scholarly/Articles/" | relative_url }})
-  * [Authors]({{ "/examples/Scholarly/Authors/" | relative_url }})
 * [Taxa]({{ "/examples/Taxa/" | relative_url }})
-* [Varia]({{ "/examples/Varia/" | relative_url }})
 
 ## Artifacts & Statistics
 

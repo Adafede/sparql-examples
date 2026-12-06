@@ -15,6 +15,7 @@ references:
     title: "A large collection of bioinformatics question-query pairs over federated knowledge graphs: methodology and applications"
     doi: 10.1093/gigascience/giaf045
     journal: GigaScience
+    volume: 14
     year: 2025
     repository-code: "https://github.com/sib-swiss/sparql-examples-utils"
     authors:
@@ -42,7 +43,7 @@ references:
         family-names: Bridge
         orcid: "https://orcid.org/0000-0003-2148-9135"
         affiliation: SIB Swiss Institute of Bioinformatics
-      - given-names: Severine
+      - given-names: Séverine
         family-names: Duvaud
         orcid: "https://orcid.org/0000-0001-7892-9678"
         affiliation: SIB Swiss Institute of Bioinformatics
@@ -54,7 +55,7 @@ references:
         family-names: Kuznetsov
         orcid: "https://orcid.org/0000-0002-9972-947X"
         affiliation: SIB Swiss Institute of Bioinformatics
-      - given-names: Sebastien
+      - given-names: Sébastien
         family-names: Moretti
         orcid: "https://orcid.org/0000-0003-3947-488X"
         affiliation: SIB Swiss Institute of Bioinformatics
